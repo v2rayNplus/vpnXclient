@@ -45,6 +45,7 @@ enum class MainDestination(@DrawableRes val iconRes: Int, @StringRes val labelRe
     CheckUpdate(R.drawable.ic_check_update_24dp, R.string.update_check_for_update),
     BackupRestore(R.drawable.ic_restore_24dp, R.string.title_configuration_backup_restore),
     ShareVpn(R.drawable.ic_share_24dp, R.string.title_share_vpn),
+    Premium(R.drawable.ic_qu_start_24dp, R.string.title_premium),
     About(R.drawable.ic_about_24dp, R.string.title_about)
 }
 
@@ -62,6 +63,7 @@ internal val drawerItems = primaryDrawerItems + listOf(
     MainDestination.Logcat,
     MainDestination.CheckUpdate,
     MainDestination.BackupRestore,
+    MainDestination.Premium,
     MainDestination.About
 )
 

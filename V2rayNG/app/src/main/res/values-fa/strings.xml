@@ -636,4 +636,7 @@
     <string name="share_vpn_qr_hint">این QR را با v2rayNG در دستگاه دیگر اسکن کنید تا این گوشی به‌عنوان سرور اضافه شود.</string>
     <string name="share_vpn_how_title">روش استفاده در دستگاه دیگر</string>
     <string name="share_vpn_how_body">۱) دستگاه دیگر را به همان وای‌فای یا هات‌اسپات وصل کنید.\n۲) QR بالا را با v2rayNG اسکن کنید، یا پروکسی SOCKS5 را دستی با IP و پورتی که اینجا نشان داده می‌شود اضافه کنید.\n۳) VPN دستگاه دیگر را روشن کنید.</string>
+    <string name="title_premium">پریمیوم</string>
+    <string name="premium_coming_soon">به‌زودی</string>
+    <string name="premium_body">سرورهای ویژه پریمیوم به‌زودی اضافه می‌شوند. برای اخبار، کانال تلگرام را دنبال کنید: https://t.me/v2rayNplus</string>
 </resources>
