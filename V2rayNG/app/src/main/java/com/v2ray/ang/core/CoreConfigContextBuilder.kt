@@ -172,6 +172,24 @@ object CoreConfigContextBuilder {
                 .filter { it.profile.server.isNotNullEmpty() }
                 .filter { Utils.isPureIpAddress(it.profile.server!!) || Utils.isValidUrl(it.profile.server!!) }
                 .filter { !it.profile.configType.isComplexType() }
+                .filter { entry ->
+                    val profile = entry.profile
+                    val secured = profile.security?.lowercase() == "tls" ||
+                        profile.security?.lowercase() == "reality"
+                    val insecureVless = profile.configType == EConfigType.VLESS && !secured &&
+                        !profile.server.isNullOrEmpty() && Utils.isPureIpAddress(profile.server!!)
+                    if (!insecureVless) {
+                        true
+                    } else {
+                        val addr = try {
+                            java.net.InetAddress.getByName(profile.server)
+                        } catch (e: Exception) {
+                            null
+                        }
+                        addr == null || addr.isLoopbackAddress || addr.isSiteLocalAddress ||
+                            addr.isLinkLocalAddress || addr.isAnyLocalAddress
+                    }
+                }
                 .toList()
         } catch (e: Exception) {
             LogUtil.e(AppConfig.TAG, "Failed to resolve policy group profiles for '${entry.profile.remarks}'", e)
