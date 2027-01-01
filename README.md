@@ -16,4 +16,9 @@ A free subscription is built into the app and is added automatically on first la
 - **APN with varzesh3.com during disruptions:** Android Settings, Connections (or Mobile network), Access Point Names, New APN: Name `varzesh3`, APN `varzesh3.com`, leave username/password/server empty, save and select it.
 - Full FAQ is inside the app: About, FAQ.
 
+
+## Share my VPN (LAN)
+
+Open Share my VPN from the main drawer, turn it on, and reconnect the VPN once. The app shows this phone IP address, the SOCKS5 proxy port and a QR code; on the other device (same Wi-Fi/hotspot) scan the QR with v2rayNG or add the SOCKS5 proxy manually.
+
 Support: https://t.me/v2rayNplus

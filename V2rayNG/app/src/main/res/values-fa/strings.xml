@@ -623,4 +623,17 @@
     <string name="faq_battery_body">بعضی گوشی‌ها برای صرفه‌جویی باتری برنامه‌های VPN را در پس‌زمینه می‌بندند. در تنظیمات اندروید، برنامه‌ها، vpnXclient، باتری، مصرف باتری را روی «بدون محدودیت» بگذارید.</string>
     <string name="faq_support_title">کانال پشتیبانی</string>
     <string name="faq_support_body">اخبار و پشتیبانی در تلگرام:\nhttps://t.me/v2rayNplus</string>
+    <string name="title_share_vpn">اشتراک‌گذاری VPN من</string>
+    <string name="share_vpn_switch_summary">به دستگاه‌های دیگر روی همان وای‌فای یا هات‌اسپات اجازه بده از این گوشی به‌عنوان پروکسی SOCKS5 استفاده کنند. فقط در شبکه‌های مطمئن.</string>
+    <string name="share_vpn_reconnect_hint">بعد از تغییر این گزینه، یک بار اتصال VPN را قطع و دوباره وصل کنید تا اعمال شود.</string>
+    <string name="share_vpn_disabled_body">گزینه بالا را روشن کنید و VPN این گوشی را وصل کنید؛ آدرس و پورت اینجا نمایش داده می‌شود.</string>
+    <string name="share_vpn_no_ip">آدرس IP وای‌فای یا هات‌اسپات پیدا نشد. به وای‌فای وصل شوید یا هات‌اسپات را روشن کنید، بعد این صفحه را دوباره باز کنید.</string>
+    <string name="share_vpn_ip_title">آدرس IP این گوشی</string>
+    <string name="share_vpn_port_title">پورت پروکسی</string>
+    <string name="share_vpn_type">SOCKS5</string>
+    <string name="share_vpn_username">نام کاربری</string>
+    <string name="share_vpn_password">رمز عبور</string>
+    <string name="share_vpn_qr_hint">این QR را با v2rayNG در دستگاه دیگر اسکن کنید تا این گوشی به‌عنوان سرور اضافه شود.</string>
+    <string name="share_vpn_how_title">روش استفاده در دستگاه دیگر</string>
+    <string name="share_vpn_how_body">۱) دستگاه دیگر را به همان وای‌فای یا هات‌اسپات وصل کنید.\n۲) QR بالا را با v2rayNG اسکن کنید، یا پروکسی SOCKS5 را دستی با IP و پورتی که اینجا نشان داده می‌شود اضافه کنید.\n۳) VPN دستگاه دیگر را روشن کنید.</string>
 </resources>

@@ -274,6 +274,9 @@
             android:name=".ui.mobile.AboutActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.mobile.ShareVpnActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.mobile.FaqActivity"
             android:exported="false" />
         <activity

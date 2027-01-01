@@ -624,4 +624,17 @@
     <string name="faq_battery_body">Some phones kill VPN apps to save battery. In Android Settings, Apps, vpnXclient, Battery, set battery usage to Unrestricted.</string>
     <string name="faq_support_title">Support channel</string>
     <string name="faq_support_body">News and support on Telegram:\nhttps://t.me/v2rayNplus</string>
+    <string name="title_share_vpn">Share my VPN</string>
+    <string name="share_vpn_switch_summary">Allow other devices on the same Wi-Fi or hotspot to use this phone as a SOCKS5 proxy. Trusted networks only.</string>
+    <string name="share_vpn_reconnect_hint">After changing this switch, disconnect and reconnect the VPN once to apply.</string>
+    <string name="share_vpn_disabled_body">Turn on the switch above, connect the VPN on this phone, then the address and port will appear here.</string>
+    <string name="share_vpn_no_ip">No Wi-Fi or hotspot IP address was found. Connect to Wi-Fi or turn on the hotspot, then reopen this page.</string>
+    <string name="share_vpn_ip_title">IP address of this phone</string>
+    <string name="share_vpn_port_title">Proxy port</string>
+    <string name="share_vpn_type">SOCKS5</string>
+    <string name="share_vpn_username">Username</string>
+    <string name="share_vpn_password">Password</string>
+    <string name="share_vpn_qr_hint">Scan this QR code with v2rayNG on the other device to add this phone as its server.</string>
+    <string name="share_vpn_how_title">How to use on the other device</string>
+    <string name="share_vpn_how_body">1) Connect the other device to the same Wi-Fi or hotspot.\n2) Scan the QR code above with v2rayNG, or add a SOCKS5 proxy manually with the IP and port shown here.\n3) Turn on the VPN on the other device.</string>
 </resources>
