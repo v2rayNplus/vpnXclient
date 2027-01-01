@@ -13,9 +13,11 @@ import com.v2ray.ang.AppConfig.TAG_DIRECT
 import com.v2ray.ang.AppConfig.VPN
 import com.v2ray.ang.dto.V2rayConfig
 import com.v2ray.ang.dto.entities.ProfileEntry
+import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.dto.entities.RulesetItem
 import com.v2ray.ang.dto.entities.SubscriptionItem
 import com.v2ray.ang.dto.entities.ensureUniqueIds
+import com.v2ray.ang.enums.BalancerStrategyType
 import com.v2ray.ang.enums.EConfigType
 import com.v2ray.ang.enums.RoutingType
 import com.v2ray.ang.enums.VpnInterfaceAddressConfig
@@ -620,17 +622,17 @@ object SettingsManager {
             MmkvManager.encodeSettings(AppConfig.PREF_FAKE_DNS_ENABLED, true)
             MmkvManager.encodeSettings("vpnxclient_dns_seeded", true)
         }
+        var freeSubId = MmkvManager.decodeSubsList().firstOrNull {
+            MmkvManager.decodeSubscription(it)?.url == AppConfig.V2RAYNPLUS_FREE_SUB_URL
+        }
         if (!MmkvManager.decodeSettingsBool("vpnxclient_free_sub_seeded")) {
-            val url = AppConfig.V2RAYNPLUS_FREE_SUB_URL
-            val exists = MmkvManager.decodeSubsList().any {
-                MmkvManager.decodeSubscription(it)?.url == url
-            }
-            if (!exists) {
+            if (freeSubId == null) {
+                freeSubId = java.util.UUID.randomUUID().toString()
                 MmkvManager.encodeSubscription(
-                    java.util.UUID.randomUUID().toString(),
+                    freeSubId,
                     SubscriptionItem(
                         remarks = "v2rayNplus Free",
-                        url = url,
+                        url = AppConfig.V2RAYNPLUS_FREE_SUB_URL,
                         enabled = true,
                         autoUpdate = true,
                         updateInterval = 1440,
@@ -638,6 +640,18 @@ object SettingsManager {
                 )
             }
             MmkvManager.encodeSettings("vpnxclient_free_sub_seeded", true)
+        }
+        if (freeSubId != null && !MmkvManager.decodeSettingsBool("vpnxclient_policy_group_seeded")) {
+            val group = ProfileItem.create(EConfigType.POLICYGROUP)
+            group.remarks = "v2rayNplus Load Balance"
+            group.description = "Least Ping - v2rayNplus Free"
+            group.policyGroupSubscriptionId = freeSubId
+            group.policyGroupType = BalancerStrategyType.LEAST_PING.policyGroupTypeValue
+            group.policyGroupTestOutbounds = true
+            group.subscriptionId = freeSubId
+            val savedGuid = MmkvManager.encodeServerConfig("", group)
+            MmkvManager.setSelectServer(savedGuid)
+            MmkvManager.encodeSettings("vpnxclient_policy_group_seeded", true)
         }
     }
 

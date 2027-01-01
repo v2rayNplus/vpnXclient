@@ -54,6 +54,9 @@ class AboutActivity : BaseComponentActivity() {
             onBackClick = { finish() },
             onTranslatorsClick = {
                 startActivity(Intent(this, TranslatorsActivity::class.java))
+            },
+            onFaqClick = {
+                startActivity(Intent(this, FaqActivity::class.java))
             }
         )
     }
@@ -63,7 +66,8 @@ class AboutActivity : BaseComponentActivity() {
 fun AboutScreen(
     viewModel: AboutViewModel,
     onBackClick: () -> Unit,
-    onTranslatorsClick: () -> Unit
+    onTranslatorsClick: () -> Unit,
+    onFaqClick: () -> Unit
 ) {
     val context = LocalContext.current
     var showOssDialog by rememberSaveable { mutableStateOf(false) }
@@ -83,6 +87,11 @@ fun AboutScreen(
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
         ) {
+            SettingsMenuItem(
+                icon = painterResource(R.drawable.ic_feedback_24dp),
+                title = stringResource(R.string.title_faq),
+                onClick = onFaqClick
+            )
             SettingsMenuItem(
                 icon = painterResource(R.drawable.ic_source_code_24dp),
                 title = stringResource(R.string.title_source_code),

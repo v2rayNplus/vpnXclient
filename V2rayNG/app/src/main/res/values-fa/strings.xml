@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">v2rayNG</string>
+    <string name="app_name" translatable="false">vpnXclient</string>
     <string name="app_widget_name">تعویض</string>
     <string name="app_tile_name">تعویض</string>
     <string name="app_tile_first_use">برای اولین استفاده از این قابلیت، لطفاً ابتدا از داخل برنامه یک سرور اضافه کنید</string>
@@ -608,4 +608,19 @@
     <string name="action_more">بیشتر</string>
     <string name="action_clear">پاک کردن</string>
     <string name="connection_connected_tv">متصل است</string>
+    <string name="title_faq">سوالات متداول</string>
+    <string name="faq_airplane_title">حالت پرواز برای تغییر رنج آی‌پی</string>
+    <string name="faq_airplane_body">۱) VPN را قطع کنید.\n۲) حالت پرواز را ۱۰ تا ۲۰ ثانیه روشن کنید.\n۳) حالت پرواز را خاموش کنید و صبر کنید اینترنت موبایل برگردد.\n۴) برنامه را باز کنید و دوباره وصل شوید.\nممکن است اپراتور یک آی‌پی جدید (رنج آی‌پی متفاوت) به شما بدهد. اگر همان سرور وصل نشد، یک سرور دیگر را امتحان کنید.</string>
+    <string name="faq_apn_title">ساخت APN با varzesh3.com در مواقع اختلال</string>
+    <string name="faq_apn_body">تنظیمات اندروید، اتصالات (یا شبکه موبایل)، نام‌های نقطه دسترسی (APN)، APN جدید.\nنام: varzesh3\nAPN: varzesh3.com\nنام کاربری، رمز عبور و سرور را خالی بگذارید. ذخیره کنید، همین APN را انتخاب کنید و یک بار حالت پرواز را روشن و خاموش کنید.\nنام APN قبلی را یادداشت کنید تا هر وقت خواستید برگردید. ممکن است روی همه اپراتورها جواب ندهد.</string>
+    <string name="faq_load_balance_title">لودبالانس (Policy group)</string>
+    <string name="faq_load_balance_body">یک پروفایل آماده به اسم v2rayNplus Load Balance به لیست سرورهایتان اضافه می‌شود و به‌صورت پیش‌فرض انتخاب می‌شود. این پروفایل از سرورهای ساب رایگان استفاده می‌کند و سریع‌ترین سرور پاسخ‌گو (کمترین پینگ) را انتخاب می‌کند. اگر خواستید می‌توانید به‌جای آن یک سرور تکی انتخاب کنید.</string>
+    <string name="faq_sub_update_title">آپدیت خودکار ساب رایگان</string>
+    <string name="faq_sub_update_body">ساب رایگان شما داخل برنامه قرار دارد. در اولین اجرا اضافه می‌شود و هر ۲۴ ساعت خودکار آپدیت می‌شود تا سرورهای جدید بدون هیچ کاری از طرف شما اضافه شوند. آن را در صفحه Subscriptions فعال نگه دارید.</string>
+    <string name="faq_not_connecting_title">هیچ سروری وصل نمی‌شود؟</string>
+    <string name="faq_not_connecting_body">۱) سرورهای رایگان گاهی شلوغ می‌شوند یا از کار می‌افتند؛ چند سرور مختلف را امتحان کنید.\n۲) حالت پرواز را روشن و خاموش کنید تا رنج آی‌پی‌تان عوض شود.\n۳) یک بار اتصال را قطع و دوباره وصل کنید.\n۴) در تنظیمات مطمئن شوید Local DNS و FakeDNS روشن هستند.</string>
+    <string name="faq_battery_title">قطع شدن VPN در پس‌زمینه</string>
+    <string name="faq_battery_body">بعضی گوشی‌ها برای صرفه‌جویی باتری برنامه‌های VPN را در پس‌زمینه می‌بندند. در تنظیمات اندروید، برنامه‌ها، vpnXclient، باتری، مصرف باتری را روی «بدون محدودیت» بگذارید.</string>
+    <string name="faq_support_title">کانال پشتیبانی</string>
+    <string name="faq_support_body">اخبار و پشتیبانی در تلگرام:\nhttps://t.me/v2rayNplus</string>
 </resources>
