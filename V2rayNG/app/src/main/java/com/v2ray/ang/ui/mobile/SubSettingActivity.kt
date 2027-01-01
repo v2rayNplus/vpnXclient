@@ -205,7 +205,7 @@ fun SubSettingScreen(
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
-                                    if (subCache.subscription.url.isNotEmpty()) {
+                                    if (subCache.subscription.url.isNotEmpty() && subCache.subscription.url != AppConfig.V2RAYNPLUS_FREE_SUB_URL) {
                                         Spacer(modifier = Modifier.height(2.dp))
                                         Text(
                                             text = subCache.subscription.url,
@@ -229,7 +229,8 @@ fun SubSettingScreen(
                                                     contentDescription = stringResource(R.string.title_sub_update)
                                                 )
                                             }
-                                            IconButton(onClick = {
+                                            if (subCache.subscription.url != AppConfig.V2RAYNPLUS_FREE_SUB_URL) {
+IconButton(onClick = {
                                                 shareTarget = Pair(subCache.guid, subCache.subscription.url)
                                             }) {
                                                 Icon(
@@ -237,14 +238,18 @@ fun SubSettingScreen(
                                                     contentDescription = stringResource(R.string.acc_share_subscription)
                                                 )
                                             }
+}
                                         }
-                                        IconButton(onClick = { onEditSub(subCache.guid) }) {
+                                        if (subCache.subscription.url != AppConfig.V2RAYNPLUS_FREE_SUB_URL) {
+IconButton(onClick = { onEditSub(subCache.guid) }) {
                                             Icon(
                                                 painter = painterResource(R.drawable.ic_edit_24dp),
                                                 contentDescription = stringResource(R.string.acc_edit)
                                             )
                                         }
-                                        IconButton(onClick = {
+}
+                                        if (subCache.subscription.url != AppConfig.V2RAYNPLUS_FREE_SUB_URL) {
+IconButton(onClick = {
                                             if (confirmRemove) removeTarget = SubscriptionDeleteTarget(subCache.guid, subCache.subscription.remarks)
                                             else onRemoveSub(subCache.guid)
                                         }) {
@@ -253,6 +258,7 @@ fun SubSettingScreen(
                                                 contentDescription = stringResource(R.string.acc_delete)
                                             )
                                         }
+}
                                     }
                                     if (subCache.subscription.url.isNotEmpty()) {
                                         Spacer(modifier = Modifier.height(4.dp))
