@@ -176,18 +176,26 @@ object CoreConfigContextBuilder {
                     val profile = entry.profile
                     val secured = profile.security?.lowercase() == "tls" ||
                         profile.security?.lowercase() == "reality"
-                    val insecureVless = profile.configType == EConfigType.VLESS && !secured &&
-                        !profile.server.isNullOrEmpty() && Utils.isPureIpAddress(profile.server!!)
-                    if (!insecureVless) {
+                    val needsSecurity = (profile.configType == EConfigType.VLESS ||
+                        profile.configType == EConfigType.TROJAN) && !secured
+                    if (!needsSecurity) {
                         true
                     } else {
-                        val addr = try {
-                            java.net.InetAddress.getByName(profile.server)
-                        } catch (e: Exception) {
-                            null
+                        val server = profile.server.orEmpty()
+                        if (Utils.isPureIpAddress(server)) {
+                            val addr = try {
+                                java.net.InetAddress.getByName(server)
+                            } catch (e: Exception) {
+                                null
+                            }
+                            addr != null && (addr.isLoopbackAddress || addr.isSiteLocalAddress ||
+                                addr.isLinkLocalAddress || addr.isAnyLocalAddress)
+                        } else {
+                            val domain = server.trim().trimEnd('.').lowercase()
+                            domain == "localhost" || domain.endsWith(".lan") ||
+                                domain.endsWith(".local") || domain.endsWith(".internal") ||
+                                domain.endsWith(".localhost")
                         }
-                        addr == null || addr.isLoopbackAddress || addr.isSiteLocalAddress ||
-                            addr.isLinkLocalAddress || addr.isAnyLocalAddress
                     }
                 }
                 .toList()
