@@ -71,7 +71,8 @@ class SettingsActivity : BaseComponentActivity() {
             viewModel = viewModel,
             onBackClick = { finish() },
             onModeHelpClicked = { viewModel.openModeHelp(this) },
-            onSystemVpnSettingsClicked = { viewModel.openSystemVpnSettings(this) }
+            onSystemVpnSettingsClicked = { viewModel.openSystemVpnSettings(this) },
+            onRetagClicked = { startActivity(Intent(this, RetagActivity::class.java)) }
         )
     }
 }
@@ -82,7 +83,8 @@ fun SettingsScreen(
     viewModel: SettingsViewModel,
     onBackClick: () -> Unit,
     onModeHelpClicked: () -> Unit,
-    onSystemVpnSettingsClicked: () -> Unit
+    onSystemVpnSettingsClicked: () -> Unit,
+    onRetagClicked: () -> Unit
 ) {
     val scrollState = rememberScrollState()
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
@@ -422,7 +424,7 @@ fun SettingsScreen(
                 SettingsMenuItem(
                     title = stringResource(R.string.title_retag),
                     subtitle = stringResource(R.string.retag_summary),
-                    onClick = { startActivity(Intent(this@SettingsActivity, RetagActivity::class.java)) }
+                    onClick = onRetagClicked
                 )
                 SettingsSwitchItem(
                     title = stringResource(R.string.title_pref_dynamic_socks_port),
