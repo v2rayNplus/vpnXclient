@@ -274,6 +274,9 @@
             android:name=".ui.mobile.AboutActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.mobile.RetagActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.mobile.PremiumActivity"
             android:exported="false" />
         <activity

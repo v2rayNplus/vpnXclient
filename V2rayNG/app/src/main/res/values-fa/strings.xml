@@ -639,4 +639,17 @@
     <string name="title_premium">پریمیوم</string>
     <string name="premium_coming_soon">به‌زودی</string>
     <string name="premium_body">سرورهای ویژه پریمیوم به‌زودی اضافه می‌شوند. برای اخبار، کانال تلگرام را دنبال کنید: https://t.me/v2rayNplus</string>
+    <string name="title_retag">رتگ کانفیگ</string>
+    <string name="retag_summary">باز کردن ابزار رتگ کردن کانفیگ</string>
+    <string name="retag_tag_label">تگ جدید</string>
+    <string name="retag_configs_hint">کانفیگ‌ها رو اینجا بذارید (هر خط یکی)</string>
+    <string name="retag_paste">پیست</string>
+    <string name="retag_apply">اعمال رتگ</string>
+    <string name="retag_copy">کپی</string>
+    <string name="retag_include_banner">خط بنر بالای لیست</string>
+    <string name="retag_handle_vmess">پردازش کانفیگ‌های VMess</string>
+    <string name="retag_auto_copy">کپی خودکار بعد از اعمال</string>
+    <string name="retag_done_count">%1$d خط آماده شد</string>
+    <string name="retag_empty_toast">اول کانفیگ‌ها رو بذار!</string>
+    <string name="retag_copied">کپی شد</string>
 </resources>

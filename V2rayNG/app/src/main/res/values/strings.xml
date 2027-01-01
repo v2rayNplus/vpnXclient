@@ -640,4 +640,17 @@
     <string name="title_premium">Premium</string>
     <string name="premium_coming_soon">Coming soon</string>
     <string name="premium_body">Premium servers are coming soon. Follow the Telegram channel for news: https://t.me/v2rayNplus</string>
+    <string name="title_retag">Config Retag</string>
+    <string name="retag_summary">Open the config retagging tool</string>
+    <string name="retag_tag_label">New tag</string>
+    <string name="retag_configs_hint">Paste configs here (one per line)</string>
+    <string name="retag_paste">Paste</string>
+    <string name="retag_apply">Apply retag</string>
+    <string name="retag_copy">Copy</string>
+    <string name="retag_include_banner">Include banner line</string>
+    <string name="retag_handle_vmess">Handle VMess configs</string>
+    <string name="retag_auto_copy">Auto-copy after apply</string>
+    <string name="retag_done_count">%1$d lines ready</string>
+    <string name="retag_empty_toast">Paste configs first!</string>
+    <string name="retag_copied">Copied</string>
 </resources>

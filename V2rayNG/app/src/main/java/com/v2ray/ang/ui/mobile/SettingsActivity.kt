@@ -1,5 +1,6 @@
 package com.v2ray.ang.ui.mobile
 
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.viewModels
@@ -417,6 +418,11 @@ fun SettingsScreen(
                     checked = proxySharing,
                     enabled = effectiveLocalProxy,
                     onCheckedChange = { proxySharing = it }
+                )
+                SettingsMenuItem(
+                    title = stringResource(R.string.title_retag),
+                    subtitle = stringResource(R.string.retag_summary),
+                    onClick = { startActivity(Intent(this@SettingsActivity, RetagActivity::class.java)) }
                 )
                 SettingsSwitchItem(
                     title = stringResource(R.string.title_pref_dynamic_socks_port),
