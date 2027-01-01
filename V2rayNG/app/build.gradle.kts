@@ -23,8 +23,8 @@ android {
         applicationId = "com.vpnxclient.app"
         minSdk = 24
         targetSdk = 37
-        versionCode = 15
-        versionName = "1.0.14"
+        versionCode = 16
+        versionName = "1.0.15"
 
         val abiFilterList = providers.gradleProperty("ABI_FILTERS").orNull?.split(';')
         splits {

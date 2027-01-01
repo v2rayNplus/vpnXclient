@@ -617,6 +617,11 @@ object SettingsManager {
      * Made public for migration in SettingsManager.
      */
     private fun ensureVpnXclientDefaults() {
+        if (!MmkvManager.decodeSettingsBool("vpnxclient_brand_theme_seeded")) {
+            MmkvManager.encodeSettings(AppConfig.PREF_DYNAMIC_COLOR, false)
+            MmkvManager.encodeSettings(AppConfig.PREF_UI_MODE_NIGHT, "2")
+            MmkvManager.encodeSettings("vpnxclient_brand_theme_seeded", true)
+        }
         if (!MmkvManager.decodeSettingsBool("vpnxclient_dns_seeded")) {
             MmkvManager.encodeSettings(AppConfig.PREF_LOCAL_DNS_ENABLED, true)
             MmkvManager.encodeSettings(AppConfig.PREF_FAKE_DNS_ENABLED, true)
