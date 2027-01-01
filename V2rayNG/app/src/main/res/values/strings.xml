@@ -615,7 +615,7 @@
     <string name="faq_apn_title">Create an APN (for example varzesh3.com) during disruptions</string>
     <string name="faq_apn_body">Android Settings, Connections (or Mobile network), Access Point Names, New APN.\nName: varzesh3\nAPN: varzesh3.com\nLeave username, password and server empty. Save, select this APN, then toggle Airplane mode once.\nKeep your old APN name written down so you can switch back anytime. This tip may not work on every operator.</string>
     <string name="faq_load_balance_title">Load balancing (Policy group)</string>
-    <string name="faq_load_balance_body">A ready-made profile named v2rayNplus Load Balance is added to your server list and selected by default. It uses the free subscription servers and picks the fastest responding server (least ping). You can also pick a single server instead if you prefer.</string>
+    <string name="faq_load_balance_body">A ready-made profile named v2rayNplus Load Balance is added to the Default tab of your server list and selected by default. It uses the free subscription servers and picks the fastest responding server (least ping). You can also pick a single server instead if you prefer.</string>
     <string name="faq_sub_update_title">Free subscription auto-update</string>
     <string name="faq_sub_update_body">Your free subscription is built into the app. It is added on the first launch and updated automatically every 24 hours, so new servers appear without you doing anything. Keep it enabled on the Subscriptions page.</string>
     <string name="faq_not_connecting_title">No server connects?</string>

@@ -8,7 +8,7 @@ Android VPN client by v2rayNplus, based on v2rayNG.
 
 Base project: https://github.com/2dust/v2rayNG (GPL-3.0, see LICENSE).
 
-A free subscription is built into the app and is added automatically on first launch. Local DNS and FakeDNS are enabled by default. A load-balance (policy group) profile named v2rayNplus Load Balance is created automatically and selected by default.
+A free subscription is built into the app and is added automatically on first launch. Local DNS and FakeDNS are enabled by default. A load-balance (policy group) profile named v2rayNplus Load Balance is created automatically in the Default tab and selected by default.
 
 ## FAQ
 

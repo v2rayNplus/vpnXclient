@@ -641,17 +641,27 @@ object SettingsManager {
             }
             MmkvManager.encodeSettings("vpnxclient_free_sub_seeded", true)
         }
-        if (freeSubId != null && !MmkvManager.decodeSettingsBool("vpnxclient_policy_group_seeded")) {
-            val group = ProfileItem.create(EConfigType.POLICYGROUP)
-            group.remarks = "v2rayNplus Load Balance"
-            group.description = "Least Ping - v2rayNplus Free"
-            group.policyGroupSubscriptionId = freeSubId
-            group.policyGroupType = BalancerStrategyType.LEAST_PING.policyGroupTypeValue
-            group.policyGroupTestOutbounds = true
-            group.subscriptionId = freeSubId
-            val savedGuid = MmkvManager.encodeServerConfig("", group)
+        if (freeSubId != null && !MmkvManager.decodeSettingsBool("vpnxclient_policy_group_seeded_v2")) {
+            val existingGroupGuid = (listOf(AppConfig.DEFAULT_SUBSCRIPTION_ID) + MmkvManager.decodeSubsList())
+                .flatMap { MmkvManager.decodeServerList(it) }
+                .firstOrNull { guid ->
+                    val cfg = MmkvManager.decodeServerConfig(guid)
+                    cfg != null && cfg.configType == EConfigType.POLICYGROUP &&
+                        cfg.remarks == "v2rayNplus Load Balance" &&
+                        (cfg.subscriptionId.isEmpty() || cfg.subscriptionId == AppConfig.DEFAULT_SUBSCRIPTION_ID)
+                }
+            val savedGuid = existingGroupGuid ?: run {
+                val group = ProfileItem.create(EConfigType.POLICYGROUP)
+                group.remarks = "v2rayNplus Load Balance"
+                group.description = "Least Ping - v2rayNplus Free"
+                group.policyGroupSubscriptionId = freeSubId
+                group.policyGroupType = BalancerStrategyType.LEAST_PING.policyGroupTypeValue
+                group.policyGroupTestOutbounds = true
+                group.subscriptionId = AppConfig.DEFAULT_SUBSCRIPTION_ID
+                MmkvManager.encodeServerConfig("", group)
+            }
             MmkvManager.setSelectServer(savedGuid)
-            MmkvManager.encodeSettings("vpnxclient_policy_group_seeded", true)
+            MmkvManager.encodeSettings("vpnxclient_policy_group_seeded_v2", true)
         }
     }
 
