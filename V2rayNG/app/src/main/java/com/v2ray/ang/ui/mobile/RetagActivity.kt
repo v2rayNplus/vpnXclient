@@ -68,7 +68,7 @@ fun RetagScreen(onBackClick: () -> Unit) {
         mutableStateOf(MmkvManager.decodeSettingsBool("retag_handle_vmess", true))
     }
     var autoCopy by remember {
-        mutableStateOf(MmkvManager.decodeSettingsBool("retag_auto_copy", false))
+        mutableStateOf(MmkvManager.decodeSettingsBool("retag_auto_copy", true))
     }
 
     fun copyConfigs(text: String) {
@@ -173,7 +173,18 @@ fun RetagScreen(onBackClick: () -> Unit) {
                             context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                         val clip = clipboard.primaryClip
                         if (clip != null && clip.itemCount > 0) {
-                            configs = clip.getItemAt(0).coerceToText(context).toString()
+                            val pasted = clip.getItemAt(0).coerceToText(context).toString()
+                            configs = pasted
+                            if (pasted.isNotBlank()) {
+                                val output = processConfigs(
+                                    pasted,
+                                    tag.trim().ifEmpty { "[v2rayNplus]" },
+                                    includeBanner,
+                                    handleVmess
+                                )
+                                configs = output
+                                copyConfigs(output)
+                            }
                         }
                     }
                 ) {

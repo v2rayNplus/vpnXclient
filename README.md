@@ -29,4 +29,4 @@ Premium servers are coming soon.
 
 ## Config Retag
 
-Settings, Config Retag: paste configs (one per line), set a new tag, and apply. It de-duplicates lines, sorts nodes by country flag, relabels them like `[v2rayNplus] Austria #1`, adds a banner line, and handles VMess configs. Ported from https://github.com/v2rayNplus/v2ray-config-retag
+Settings, Config Retag: paste configs (one per line), set a new tag, and apply. It de-duplicates lines, sorts nodes by country flag, relabels them like `[v2rayNplus] Austria #1`, adds a banner line, and handles VMess configs. Ported from https://github.com/v2rayNplus/v2ray-config-retag. Pasting in the Retag screen applies the retag immediately and copies the result.
