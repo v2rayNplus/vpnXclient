@@ -22,6 +22,7 @@ import com.v2ray.ang.helper.FileChooserHelper
 import com.v2ray.ang.helper.QRCodeScanContract
 import com.v2ray.ang.ui.mobile.AboutActivity
 import com.v2ray.ang.ui.mobile.PremiumActivity
+import com.v2ray.ang.ui.mobile.RetagActivity
 import com.v2ray.ang.ui.mobile.BackupActivity
 import com.v2ray.ang.ui.mobile.CheckUpdateActivity
 import com.v2ray.ang.ui.mobile.LogcatActivity
@@ -162,6 +163,7 @@ open class MainActivity : HelperBaseComponentActivity() {
             MainDestination.Logcat -> Intent(this, LogcatActivity::class.java)
             MainDestination.CheckUpdate -> Intent(this, CheckUpdateActivity::class.java)
             MainDestination.BackupRestore -> Intent(this, BackupActivity::class.java)
+            MainDestination.Retag -> Intent(this, RetagActivity::class.java)
             MainDestination.Premium -> Intent(this, PremiumActivity::class.java)
             MainDestination.About -> Intent(this, AboutActivity::class.java)
             MainDestination.Promotion -> {

@@ -19,7 +19,7 @@ A free subscription is built into the app and is added automatically on first la
 
 ## Share my VPN (LAN)
 
-Open Share my VPN from the main drawer, turn it on, and reconnect the VPN once. The app shows this phone IP address, the SOCKS5 proxy port and a QR code; on the other device (same Wi-Fi/hotspot) scan the QR with v2rayNG or add the SOCKS5 proxy manually.
+Open Share my VPN from the main drawer, turn it on, and reconnect the VPN once. The app shows this phone IP address, the SOCKS5 proxy port and a QR code; on the other device (same Wi-Fi/hotspot) scan the QR with v2rayNG or add the SOCKS5 proxy manually. The current IP and port are shown when you open the page and refresh on return. Config Retag is also available from the main drawer.
 
 Support: https://t.me/v2rayNplus
 

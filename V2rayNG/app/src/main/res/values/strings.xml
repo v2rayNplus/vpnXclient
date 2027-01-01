@@ -653,4 +653,9 @@
     <string name="retag_done_count">%1$d lines ready</string>
     <string name="retag_empty_toast">Paste configs first!</string>
     <string name="retag_copied">Copied</string>
+    <string name="share_vpn_network_label">Current network</string>
+    <string name="share_vpn_network_wifi">Wi-Fi</string>
+    <string name="share_vpn_network_cellular">Mobile data</string>
+    <string name="share_vpn_network_ethernet">Ethernet</string>
+    <string name="share_vpn_network_unknown">Unknown</string>
 </resources>

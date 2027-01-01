@@ -1,6 +1,13 @@
 package com.v2ray.ang.ui.mobile
 
 import android.os.Bundle
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -56,8 +63,21 @@ fun ShareVpnScreen(onBackClick: () -> Unit) {
     var sharing by remember {
         mutableStateOf(MmkvManager.decodeSettingsBool(AppConfig.PREF_PROXY_SHARING, false))
     }
-    val ips = remember { localIpv4Addresses() }
-    val socksPort = remember { SettingsManager.getSocksPort() }
+    val context = LocalContext.current
+    var refreshKey by remember { mutableStateOf(0) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                refreshKey++
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    val ips = remember(refreshKey) { localIpv4Addresses() }
+    val socksPort = remember(refreshKey) { SettingsManager.getSocksPort() }
+    val networkLabelRes = remember(refreshKey) { currentNetworkLabelRes(context) }
     val username = remember { SettingsManager.getSocksUsername() }
     val password = remember { SettingsManager.getSocksPassword() }
     val firstIp = ips.firstOrNull()
@@ -120,18 +140,19 @@ fun ShareVpnScreen(onBackClick: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(modifier = Modifier.height(16.dp))
-            if (!sharing) {
-                Text(
-                    text = stringResource(R.string.share_vpn_disabled_body),
-                    style = MaterialTheme.typography.bodyMedium
-                )
-            } else if (ips.isEmpty()) {
+            if (ips.isEmpty()) {
                 Text(
                     text = stringResource(R.string.share_vpn_no_ip),
                     style = MaterialTheme.typography.bodyMedium
                 )
             } else {
                 ShareSectionTitle(stringResource(R.string.share_vpn_ip_title))
+                Text(
+                    text = "${stringResource(R.string.share_vpn_network_label)}: ${stringResource(networkLabelRes)}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(modifier = Modifier.height(6.dp))
                 ips.forEach { ip ->
                     SelectionContainer {
                         Text(ip, style = MaterialTheme.typography.bodyLarge)
@@ -156,7 +177,7 @@ fun ShareVpnScreen(onBackClick: () -> Unit) {
                         Text(password, style = MaterialTheme.typography.bodyLarge)
                     }
                 }
-                if (qrBitmap != null) {
+                if (sharing && qrBitmap != null) {
                     Spacer(modifier = Modifier.height(16.dp))
                     Image(
                         bitmap = qrBitmap.asImageBitmap(),
@@ -192,19 +213,41 @@ private fun ShareSectionTitle(text: String) {
     )
 }
 
+private fun currentNetworkLabelRes(context: Context): Int {
+    return try {
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val network = cm.activeNetwork ?: return R.string.share_vpn_network_unknown
+        val caps = cm.getNetworkCapabilities(network) ?: return R.string.share_vpn_network_unknown
+        when {
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> R.string.share_vpn_network_wifi
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> R.string.share_vpn_network_ethernet
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> R.string.share_vpn_network_cellular
+            else -> R.string.share_vpn_network_unknown
+        }
+    } catch (e: Exception) {
+        R.string.share_vpn_network_unknown
+    }
+}
+
 private fun localIpv4Addresses(): List<String> {
     val result = mutableListOf<String>()
     try {
         val interfaces = NetworkInterface.getNetworkInterfaces()?.toList().orEmpty()
-        val preferred = interfaces.filter { iface ->
+        val usable = interfaces.filter { iface ->
             if (!iface.isUp || iface.isLoopback) {
                 false
             } else {
                 val name = iface.name.lowercase()
-                name.startsWith("wlan") || name.startsWith("ap") || name.contains("rndis") || name.startsWith("eth")
+                !name.contains("rmnet") && !name.contains("ccmni") && !name.contains("pdp") &&
+                    !name.contains("tun") && !name.contains("vpn") && !name.contains("dummy")
             }
+        }.sortedBy { iface ->
+            val name = iface.name.lowercase()
+            if (name.startsWith("wlan") || name.startsWith("ap") || name.contains("swlan") ||
+                name.contains("rndis") || name.startsWith("eth")
+            ) 0 else 1
         }
-        for (iface in preferred) {
+        for (iface in usable) {
             for (addr in iface.inetAddresses) {
                 if (addr is Inet4Address && !addr.isLoopbackAddress && !addr.isLinkLocalAddress) {
                     addr.hostAddress?.let { if (it !in result) result.add(it) }

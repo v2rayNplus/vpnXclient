@@ -652,4 +652,9 @@
     <string name="retag_done_count">%1$d خط آماده شد</string>
     <string name="retag_empty_toast">اول کانفیگ‌ها رو بذار!</string>
     <string name="retag_copied">کپی شد</string>
+    <string name="share_vpn_network_label">شبکه فعلی</string>
+    <string name="share_vpn_network_wifi">وای‌فای</string>
+    <string name="share_vpn_network_cellular">اینترنت موبایل</string>
+    <string name="share_vpn_network_ethernet">اترنت</string>
+    <string name="share_vpn_network_unknown">نامشخص</string>
 </resources>
