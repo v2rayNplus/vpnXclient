@@ -37,6 +37,7 @@ object SettingsManager {
 
     fun initApp(context: Context) {
         ensureDefaultSettings()
+        ensureVpnXclientDefaults()
         //ensureDefaultSubscription()
         initRoutingRulesets(context)
         migrateServerListToSubscriptions()
@@ -613,6 +614,33 @@ object SettingsManager {
      * This subscription is used internally to store servers without a subscription.
      * Made public for migration in SettingsManager.
      */
+    private fun ensureVpnXclientDefaults() {
+        if (!MmkvManager.decodeSettingsBool("vpnxclient_dns_seeded")) {
+            MmkvManager.encodeSettings(AppConfig.PREF_LOCAL_DNS_ENABLED, true)
+            MmkvManager.encodeSettings(AppConfig.PREF_FAKE_DNS_ENABLED, true)
+            MmkvManager.encodeSettings("vpnxclient_dns_seeded", true)
+        }
+        if (!MmkvManager.decodeSettingsBool("vpnxclient_free_sub_seeded")) {
+            val url = AppConfig.V2RAYNPLUS_FREE_SUB_URL
+            val exists = MmkvManager.decodeSubsList().any {
+                MmkvManager.decodeSubscription(it)?.url == url
+            }
+            if (!exists) {
+                MmkvManager.encodeSubscription(
+                    java.util.UUID.randomUUID().toString(),
+                    SubscriptionItem(
+                        remarks = "v2rayNplus Free",
+                        url = url,
+                        enabled = true,
+                        autoUpdate = true,
+                        updateInterval = 1440,
+                    ),
+                )
+            }
+            MmkvManager.encodeSettings("vpnxclient_free_sub_seeded", true)
+        }
+    }
+
     private fun ensureDefaultSubscription() {
         if (decodeSubscription(DEFAULT_SUBSCRIPTION_ID) == null) {
             val defaultSub = SubscriptionItem(
